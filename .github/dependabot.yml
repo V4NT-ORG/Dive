@@ -1,7 +1,86 @@
-version: 2
-updates:
-  # Maintain dependencies for GitHub Actions
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "daily"
+name: Dependabot
+
+on:
+  schedule:
+    - cron: '0 0 * * 1'  # Run every Monday at 00:00 UTC
+  push:
+    branches:
+      - main
+
+jobs:
+  dependabot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Set up Dependabot
+        uses: dependabot/dependabot-script@v1.0.0
+        with:
+          package-manager: "all"
+          directory: "/"
+          update-schedule: "live"
+
+  update_crystal:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Install Crystal
+        uses: actions/setup-crystal@v1
+        with:
+          crystal-version: 'latest'
+
+      - name: Run Dependabot for Crystal
+        run: dependabot-core update crystal
+
+  update_shell:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Run Dependabot for Shell
+        run: dependabot-core update shell
+
+  update_javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: '14'
+
+      - name: Run Dependabot for JavaScript
+        run: dependabot-core update npm_and_yarn
+
+  update_dockerfile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Run Dependabot for Dockerfile
+        run: dependabot-core update docker
+
+  update_css:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Run Dependabot for CSS
+        run: dependabot-core update css
+
+  update_nix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Run Dependabot for Nix
+        run: dependabot-core update nix
